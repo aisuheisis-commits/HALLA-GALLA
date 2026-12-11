@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Книга об Ару 🌸🐱</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#fff0f6,#ffd6e7 55%,#ffacc7);color:#542e3e;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.petal{position:fixed;top:-10%;pointer-events:none;z-index:1;animation:fall linear infinite;opacity:.8}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(115vh) rotate(360deg)}}
+.box{width:100%;max-width:380px;z-index:10}
+.cover{background:linear-gradient(145deg,#ff7eb3,#ff4d8d);border-radius:14px 28px 28px 14px;padding:32px 22px;text-align:center;color:#fff;border-left:12px solid #d6336c;box-shadow:0 18px 40px rgba(214,51,108,.35)}
+.badge{display:inline-block;background:rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:12px}
+.cover h1{font-size:32px;margin-bottom:10px}
+.cover p{font-size:14px;line-height:1.5;margin-bottom:22px;opacity:.95}
+.btn{background:#fff;color:#d6336c;border:none;padding:13px 26px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(160,15,65,.25)}
+.book{display:none;background:#fffbfd;border-radius:26px;padding:18px;border:2px solid #ffc2da;box-shadow:0 18px 40px rgba(225,95,145,.3)}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#ff5c97;margin-bottom:10px}
+.page{display:none;min-height:375px;border-radius:20px;padding:18px 15px;flex-direction:column;justify-content:space-between}
+.page.active{display:flex}
+.p1{background:linear-gradient(180deg,#fff0f6,#ffe3ee);border:2px dashed #ff9ec2;text-align:center}
+.p2{background:linear-gradient(135deg,#fff0f3,#ffd6de 60%,#ffe8cc);border:2px solid #ff8fa3;text-align:left}
+.p3{background:linear-gradient(180deg,#f8f0ff,#ebd4ff 60%,#ffd6e7);border:2px solid #d8b4fe;text-align:center}
+.p4{background:radial-gradient(circle at top,#fff5fa,#e9d5ff 55%,#ffc2da);border:2px solid #a855f7;text-align:center}
+.cat{font-size:54px;margin-bottom:6px}
+.title{font-size:19px;font-weight:800;color:#d6336c;margin-bottom:8px}
+.txt{font-size:14px;line-height:1.5;color:#542e3e}
+.pill{background:rgba(255,255,255,.85);border-radius:12px;padding:9px 12px;margin-top:10px;font-family:monospace;font-size:12px;color:#d6336c;border-left:4px solid #ff758c;text-align:left}
+.tag{display:inline-block;background:#fff;color:#c9184a;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:800;margin-top:10px}
+.mbtn{margin-top:10px;background:linear-gradient(135deg,#ff758c,#c084fc);color:#fff;border:none;padding:11px 18px;border-radius:50px;font-size:13.5px;font-weight:800;cursor:pointer}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nbtn{flex:1;background:#ff6b9d;color:#fff;border:none;padding:11px;border-radius:50px;font-size:14px;font-weight:800;cursor:pointer}
+.nbtn:disabled{background:#ffe0ec;color:#c28ca0}
+.doom-wrap{cursor:pointer;display:inline-block;margin:0 auto}
+#dMask{transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .5s}
+.unmasked #dMask{transform:translateY(-45px) rotate(-18deg);opacity:0}
+.hint{font-size:11.5px;color:#9333ea;font-weight:800;margin-top:2px}
+.pop{position:fixed;pointer-events:none;font-size:22px;animation:up 2s ease-out forwards;z-index:99}
+@keyframes up{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-120px) scale(1.4);opacity:0}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="cover" id="cov">
+    <div class="badge">ANIME EDITION • ДЛЯ АРУ</div>
+    <div style="font-size:58px;margin:6px 0">🐱🎀</div>
+    <h1>История об Ару</h1>
+    <p>Маленькая розовая книга с котятами про самую добрую, нежную и особенную девушку ✨</p>
+    <button class="btn" onclick="openB()">Открыть книгу 📖🌸</button>
+  </div>
+
+  <div class="book" id="bk">
+    <div class="top"><span id="lbl">ГЛАВА I • IT & ДОБРОТА</span><span id="cnt">1 / 4</span></div>
+
+    <div class="page p1 active" id="p1">
+      <div class="cat">🐱💻</div>
+      <div>
+        <div class="title">IT-гений с добрым сердцем 🌸</div>
+        <div class="txt">Удивительное сочетание: ты круто разбираешься в коде и AI, но при этом остаёшься невероятно доброй, нежной, милой и красивой девушкой. С тобой всегда тепло и легко.</div>
+        <div class="pill">> status: "Добрая, милая и особенная ✨"<br>> skills: IT + Нежность 100% 💖</div>
+      </div>
+    </div>
+
+    <div class="page p2" id="p2">
+      <div class="cat" style="text-align:center">🐱🦾</div>
+      <div>
+        <div class="title">В стиле Iron Man ❤️</div>
+        <div class="txt">Тони Старк был не просто гениальным инженером, но и человеком, который хотел беречь и защищать ту, кто ему дорога. Ты — именно такая: миниатюрная, прекрасная и притягательная девушка, которую хочется оберегать.</div>
+        <div class="tag">💖 Genius • Beauty • Protection 3000</div>
+      </div>
+    </div>
+
+    <div class="page p3" id="p3">
+      <div class="cat">🐱🌙</div>
+      <div>
+        <div class="title">Атмосфера «Сумерек» ✨</div>
+        <div class="txt">В тебе есть та самая магия, как в красивой истории под луной: ты нежная, загадочная и невероятно очаровательная. Рядом с тобой обычные дни превращаются в кино, которое хочется пересматривать бесконечно.</div>
+      </div>
+    </div>
+
+    <div class="page p4" id="p4">
+      <div class="doom-wrap" id="doomBox" onclick="toggleMask(event)">
+        <svg width="105" height="92" viewBox="0 0 110 95">
+          <!-- Зелёный капюшон Дума -->
+          <path d="M22,82 Q15,20 55,12 Q95,20 88,82 Z" fill="#15803d"/>
+          <!-- Рыжий котёнок Каспер под маской -->
+          <ellipse cx="55" cy="56" rx="23" ry="19" fill="#fb923c"/>
+          <polygon points="37,45 33,28 47,38" fill="#fb923c"/>
+          <polygon points="73,45 77,28 63,38" fill="#fb923c"/>
+          <polygon points="39,43 36,32 45,38" fill="#fed7aa"/>
+          <polygon points="71,43 74,32 65,38" fill="#fed7aa"/>
+          <!-- Полоски Каспера -->
+          <path d="M52,38 L52,43 M55,37 L55,44 M58,38 L58,43" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <!-- Глазки, румянец и носик -->
+          <circle cx="47" cy="54" r="4.2" fill="#4a2535"/>
+          <circle cx="45.5" cy="52.5" r="1.5" fill="#ffffff"/>
+          <circle cx="63" cy="54" r="4.2" fill="#4a2535"/>
+          <circle cx="61.5" cy="52.5" r="1.5" fill="#ffffff"/>
+          <ellipse cx="39" cy="60" rx="4" ry="2.5" fill="#ff7aa8"/>
+          <ellipse cx="71" cy="60" rx="4" ry="2.5" fill="#ff7aa8"/>
+          <path d="M51,62 Q55,66 59,62" fill="none" stroke="#593344" stroke-width="2" stroke-linecap="round"/>
+          <!-- Железная маска Доктора Дума -->
+          <g id="dMask">
+            <path d="M32,36 L78,36 L74,70 L55,78 L36,70 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <polygon points="38,48 50,51 39,53" fill="#1e293b"/>
+            <polygon points="72,48 60,51 71,53" fill="#1e293b"/>
+            <rect x="44" y="63" width="22" height="4" rx="2" fill="#475569"/>
+          </g>
+        </svg>
+        <div class="hint" id="mHint">👆 Нажми на Дума, чтобы снять маску</div>
+      </div>
+      <div>
+        <div class="title">Avengers: Doomsday & Ты 💫</div>
+        <div class="txt" id="doomTxt">Даже под самой грозной маской Доктора Дума скрывается рыжий котёнок Каспер, который хочет защитить тебя в любой мультивселенной. В моём мире ты всегда главная героиня и номер один ✨</div>
+        <button class="mbtn" onclick="hearts(event)">Нажми, если улыбнулась 🌸💖</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="nbtn" id="prv" onclick="go(-1)" disabled>← Назад</button>
+      <button class="nbtn" id="nxt" onclick="go(1)">Дальше →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+setInterval(function(){
+  var e=document.createElement('div');
+  e.className='petal';
+  var a=['🌸','💮','✨','🐾','💖'];
+  e.textContent=a[Math.floor(Math.random()*a.length)];
+  e.style.left=Math.random()*100+'vw';
+  e.style.animationDuration=(5+Math.random()*4)+'s';
+  document.body.appendChild(e);
+  setTimeout(function(){e.remove()},9000);
+},700);
+
+var cur=1,tot=4,t=["ГЛАВА I • IT & ДОБРОТА","ГЛАВА II • IRON MAN","ГЛАВА III • СУМЕРКИ","ГЛАВА IV • DOOMSDAY"];
+function openB(){
+  document.getElementById('cov').style.display='none';
+  document.getElementById('bk').style.display='block';
+}
+function go(s){
+  document.getElementById('p'+cur).classList.remove('active');
+  cur+=s;
+  document.getElementById('p'+cur).classList.add('active');
+  document.getElementById('lbl').textContent=t[cur-1];
+  document.getElementById('cnt').textContent=cur+' / '+tot;
+  document.getElementById('prv').disabled=(cur===1);
+  document.getElementById('nxt').disabled=(cur===tot);
+}
+function toggleMask(e){
+  var b=document.getElementById('doomBox');
+  b.classList.toggle('unmasked');
+  var un=b.classList.contains('unmasked');
+  document.getElementById('mHint').textContent=un?'🧡 Под маской — милый рыжий котёнок Каспер! 💖':'👆 Нажми на Дума, чтобы снять маску';
+  if(un)hearts(e);
+}
+function hearts(e){
+  var a=['💖','🌸','🐱','✨','🐾'];
+  for(var i=0;i<8;i++){
+    (function(k){
+      setTimeout(function(){
+        var h=document.createElement('div');
+        h.className='pop';
+        h.textContent=a[Math.floor(Math.random()*a.length)];
+        h.style.left=(e.clientX-40+Math.random()*80)+'px';
+        h.style.top=(e.clientY-20)+'px';
+        document.body.appendChild(h);
+        setTimeout(function(){h.remove()},2000);
+      },k*80);
+    })(i);
+  }
+}
+</script>
+</body>
+  </html>
+  
